@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ movie.Title if movie else "Movie Not Found" }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='movie.css') }}">
+</head>
+<body>
+    {% if movie %}
+        <div class="movie-detail-container">
+            <img src="{{ movie.Poster }}" alt="{{ movie.Title }}" onerror="this.src='https://via.placeholder.com/200'">
+            <div class="movie-detail-info">
+                <h1>{{ movie.Title }}</h1>
+                <p><b>Genre:</b> {{ movie.Genre }}</p>
+                <p><b>Director:</b> {{ movie.Director }}</p>
+                <p><b>Actors:</b> {{ movie.Actors }}</p>
+                <p><b>IMDb Rating:</b> ⭐ {{ movie.imdbRating }}</p>
+                <p><b>Released:</b> {{ movie.Released }}</p>
+                <p><b>Plot:</b> {{ movie.Plot }}</p>
+                <a href="/" class="back-button">← Back to search</a>
+            </div>
+        </div>
+    {% else %}
+        <p>❌ Movie not found.</p>
+        <a href="/" class="back-button">← Back</a>
+    {% endif %}
+</body>
+</html>
+

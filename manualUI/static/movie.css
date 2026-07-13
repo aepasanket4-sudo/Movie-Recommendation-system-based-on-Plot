@@ -1,0 +1,109 @@
+/* 🎬 movie.css — Detailed Movie Info Page */
+
+body {
+    font-family: "Poppins", Arial, sans-serif;
+    background: radial-gradient(circle at top left, #1c1c1c, #000);
+    color: #f5f5f5;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.movie-detail-container {
+    display: flex;
+    flex-wrap: wrap;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 1000px;
+    width: 90%;
+    box-shadow: 0 0 40px rgba(255, 255, 255, 0.1);
+    transition: transform 0.3s ease-in-out;
+}
+
+.movie-detail-container:hover {
+    transform: scale(1.01);
+}
+
+.movie-detail-container img {
+    width: 320px;
+    height: 480px;
+    border-radius: 15px;
+    object-fit: cover;
+    margin-right: 40px;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+.movie-detail-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.movie-detail-info h1 {
+    font-size: 2.2rem;
+    color: #ffcc00;
+    margin-bottom: 15px;
+}
+
+.movie-detail-info p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin: 8px 0;
+}
+
+.movie-detail-info b {
+    color: #ffcc00;
+}
+
+.back-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 25px;
+    background: linear-gradient(90deg, #ffcc00, #ff8800);
+    color: #000;
+    text-decoration: none;
+    border-radius: 10px;
+    font-weight: bold;
+    transition: background 0.3s ease;
+    text-align: center;
+    width: fit-content;
+}
+
+.back-button:hover {
+    background: linear-gradient(90deg, #ff8800, #ffcc00);
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    body {
+        align-items: flex-start;
+        padding: 20px 0;
+    }
+
+    .movie-detail-container {
+        flex-direction: column;
+        align-items: center;
+        padding: 20px;
+    }
+
+    .movie-detail-container img {
+        width: 80%;
+        height: auto;
+        margin-right: 0;
+        margin-bottom: 20px;
+    }
+
+    .movie-detail-info h1 {
+        text-align: center;
+    }
+
+    .back-button {
+        align-self: center;
+    }
+}

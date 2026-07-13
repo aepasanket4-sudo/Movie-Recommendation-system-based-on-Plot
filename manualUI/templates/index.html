@@ -1,0 +1,55 @@
+
+{# This is my movie search page #}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎬 Movie Plot Search</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🎥 Movie Plot Search (AI + OMDb + NLP)</h1>
+        <p class="tagline">Type any movie title, theme, or story idea — and discover the most relevant films!</p>
+
+        <form id="search-form">
+            <input type="text" name="query" id="query" placeholder="Try 'time travel action' or 'Indian comedy'" required>
+            <button type="submit">Search</button>
+        </form>
+
+        <div id="results" class="movie-grid"></div>
+    </div>
+
+    <script>
+    const form = document.getElementById("search-form");
+    const results = document.getElementById("results");
+
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        results.innerHTML = "<p class='loading'>🔍 Searching movies...</p>";
+
+        const formData = new FormData(form);
+        const response = await fetch("/search", { method: "POST", body: formData });
+        const data = await response.json();
+
+        if (data.length === 0) {
+            results.innerHTML = "<p class='no-results'>❌ No relevant movies found. Try another keyword!</p>";
+            return;
+        }
+
+        results.innerHTML = data.map(movie => `
+            <div class="movie-card" onclick="window.location.href='/movie/${encodeURIComponent(movie.title)}'">
+                <img src="${movie.poster}" alt="Poster" onerror="this.src='https://via.placeholder.com/150'">
+                <div class="movie-info">
+                    <h3>🎬 ${movie.title}</h3>
+                    <p><b>Genre:</b> ${movie.genre}</p>
+                    <p><b>IMDb Rating:</b> ⭐ ${movie.rating}</p>
+                    <p class="plot">${movie.plot}</p>
+                </div>
+            </div>
+        `).join("");
+    });
+</script>
+</body>
+</html>

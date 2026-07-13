@@ -1,0 +1,159 @@
+/* ---------- Global Reset ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ---------- Body Background ---------- */
+body {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  font-family: 'Poppins', sans-serif;
+  color: #fff;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ---------- Title ---------- */
+#app-title {
+  text-align: center;
+  font-size: 42px;
+  color: #FFD369;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-top: 25px;
+  text-shadow: 0 0 12px rgba(255, 211, 105, 0.6);
+  animation: fadeIn 1.5s ease-in-out;
+}
+
+#description{
+  text-align: center;
+  font-size: 18px;
+  color: #EAEAEA;
+  margin-bottom: 25px;
+  opacity: 0.9;
+  animation: fadeIn 2s ease-in-out;
+}
+
+/* ---------- Input Box ---------- */
+textarea, input[type="text"] {
+  background: rgba(255, 255, 255, 0.1) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  border-radius: 12px !important;
+  padding: 12px !important;
+  font-size: 16px !important;
+  transition: all 0.3s ease !important;
+}
+
+textarea:focus, input[type="text"]:focus{
+  border-color: #FFD369 !important;
+  box-shadow: 0 0 12px rgba(255, 211, 105, 0.6);
+  background: rgba(255, 255, 255, 0.15) !important;
+}
+
+/* ---------- Movie Grid ---------- */
+.movie-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 25px;
+  padding: 30px;
+  justify-items: center;
+  animation: fadeInUp 1.2s ease;
+}
+
+/* ---------- Movie Card ---------- */
+.movie-card {
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+  width: 320px;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.movie-card:hover {
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: 0 8px 40px rgba(255, 211, 105, 0.3);
+}
+
+/* ---------- Poster ---------- */
+.movie-card img {
+  width: 100%;
+  height: 440px;
+  object-fit: cover;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.4s ease;
+}
+
+.movie-card:hover img {
+  transform: scale(1.05);
+}
+
+/* ---------- Info Section ---------- */
+.movie-info {
+  padding: 16px;
+  text-align: left;
+}
+
+.movie-info h3 {
+  color: #FFD369;
+  font-size: 20px;
+  margin-bottom: 6px;
+  text-shadow: 0 0 6px rgba(255, 211, 105, 0.4);
+}
+
+.movie-info p {
+  font-size: 14px;
+  color: #EAEAEA;
+  line-height: 1.5;
+  margin-bottom: 6px;
+}
+
+.movie-info b {
+  color: #FFD369;
+}
+
+/* ---------- Plot Text ---------- */
+.plot {
+  font-size: 13.5px;
+  color: #F0F0F0;
+  opacity: 0.9;
+  text-align: justify;
+  margin-top: 10px;
+}
+
+/* ---------- No Results ---------- */
+.no-results {
+  text-align: center;
+  color: #FF6B6B;
+  font-size: 20px;
+  font-weight: 600;
+  margin-top: 50px;
+  animation: fadeIn 1.5s ease;
+}
+
+/* ---------- Scrollbar Styling ---------- */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: rgba(255,255,255,0.05);
+}
+::-webkit-scrollbar-thumb {
+  background: #FFD369;
+  border-radius: 5px;
+}
+
+/* ---------- Animations ---------- */
+@keyframes fadeIn {
+  0% {opacity: 0; transform: translateY(-10px);}
+  100% {opacity: 1; transform: translateY(0);}
+}
+
+@keyframes fadeInUp {
+  0% {opacity: 0; transform: translateY(20px);}
+  100% {opacity: 1; transform: translateY(0);}
+}

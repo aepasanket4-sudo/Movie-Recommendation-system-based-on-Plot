@@ -1,0 +1,63 @@
+/* General Page Styling */
+body {
+    background-color: #121212;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    margin: 0;
+    padding: 0;
+}
+
+/* Title Styling */
+#app-title {
+    text-align: center;
+    font-size: 36px;
+    font-weight: bold;
+    color: #FFD700;
+    text-shadow: 0px 0px 8px rgba(255, 215, 0, 0.8);
+    margin-top: 20px;
+}
+
+/* Input Box Styling */
+.custom-input textarea {
+    background-color: #1E1E1E;
+    color: #86efcc;
+    border: 2px solid #FFD700;
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 16px;
+    transition: all 0.3s ease-in-out;
+}
+
+.custom-input textarea:focus {
+    border-color: #FF5733;
+    box-shadow: 0px 0px 10px #FF5733;
+    outline: none;
+}
+
+/* Output Box Styling */
+.custom-output textarea {
+    background-color: #1E1E1E;
+    color: #86efcc;
+    border: 1px solid #FFD700;
+    border-radius: 12px;
+    padding: 12px;
+    font-size: 16px;
+    line-height: 1.5;
+    box-shadow: 0px 0px 8px rgba(0, 255, 179, 0.5);
+}
+
+/* Smooth Transition Effects */
+.custom-input textarea,
+.custom-output textarea {
+    transition: all 0.3s ease-in-out;
+}
+
+/* Scrollbar Styling for Output */
+.custom-output textarea::-webkit-scrollbar {
+    width: 8px;
+}
+.custom-output textarea::-webkit-scrollbar-thumb {
+    background-color: #FFD700;
+    border-radius: 10px;
+}
+
